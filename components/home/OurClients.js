@@ -1,6 +1,9 @@
 import Image from "next/image";
 import styles from "./OurClients.module.css";
 
+// 標誌重複四次：位移 -50% 剛好是兩組，且兩組寬度大於容器，循環時不會跳動或露出空白
+const copies = [0, 1, 2, 3];
+
 // 跑馬燈合作夥伴標誌設定
 const marqueeRows = [
   {
@@ -41,21 +44,19 @@ export default function OurClients() {
           return (
             <div key={id} className={marqueeClassName}>
               <div className={trackClassName}>
-                {[...logos, ...logos].map((logo, index) => {
-                  const isDuplicate = index >= logos.length;
-                  return (
+                {copies.map((copy) =>
+                  logos.map((logo) => (
                     <Image
-                      width={logo.src.endsWith("/enterprise.webp") ? 78.4 : 128}
-                      height={32}
+                      width={logo.src.endsWith("/enterprise.webp") ? 196 : 320}
+                      height={80}
                       unoptimized
-                      key={`${logo.src}-${isDuplicate ? "copy" : "original"}`}
+                      key={`${logo.src}-${copy}`}
                       src={logo.src}
-                      alt={isDuplicate ? "" : logo.alt}
-                      aria-hidden={isDuplicate ? true : undefined}
+                      alt={copy === 0 ? logo.alt : ""}
                       loading="lazy"
                     />
-                  );
-                })}
+                  )),
+                )}
               </div>
             </div>
           );

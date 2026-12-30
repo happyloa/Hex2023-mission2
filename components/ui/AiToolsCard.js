@@ -29,17 +29,9 @@ export default function AiToolsCard({ imgSrc, title, description, modelName, tag
         <span>{tag}</span>
         <button
           type="button"
-          aria-label="分享"
-          style={{
-            background: "none",
-            border: "none",
-            padding: 0,
-            cursor: "pointer",
-            display: "inline-flex",
-            alignItems: "center",
-          }}
-          onClick={(e) => {
-            e.stopPropagation(); // 阻止事件冒泡到卡片點擊
+          className={styles["share-button"]}
+          aria-label={`分享 ${title}`}
+          onClick={() => {
             if (navigator.share) {
               navigator
                 .share({
@@ -53,14 +45,7 @@ export default function AiToolsCard({ imgSrc, title, description, modelName, tag
             }
           }}
         >
-          <Image
-            width={24}
-            height={24}
-            unoptimized
-            src="/image/icons/share.webp"
-            alt=""
-            aria-hidden="true"
-          />
+          <Image width={24} height={24} unoptimized src="/image/icons/share.webp" alt="" />
         </button>
       </div>
     </li>

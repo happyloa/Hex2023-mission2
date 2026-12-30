@@ -48,6 +48,11 @@
 .card footer span {
   color: var(--black60);
   font-weight: 400;
+  transition: all 0.3s ease-in-out;
+}
+
+.card:hover footer span {
+  color: var(--black80);
 }
 
 .card footer .start-using {

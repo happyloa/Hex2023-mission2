@@ -18,7 +18,7 @@ export default function Header() {
             alt="AI 工具王網站標誌"
           />
         </Link>
-        <nav className={styles["desktop-nav"]}>
+        <nav className={styles["desktop-nav"]} aria-label="主要導覽">
           {navLinks.map(({ href, label }) => (
             <Link key={href} href={href}>
               {label}

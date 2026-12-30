@@ -11,7 +11,7 @@ export default function Footer() {
   return (
     <footer className={styles.padding}>
       <section className={styles.container}>
-        <nav className={styles["footer-nav"]}>
+        <nav className={styles["footer-nav"]} aria-label="頁尾導覽">
           <div className={styles["links-wrapper"]}>
             {navLinks.map(({ href, label }) => (
               <Link key={href} href={href}>
@@ -35,7 +35,8 @@ export default function Footer() {
         <SocialLinks className={styles["social-links"]} />
         <button
           onClick={() => {
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
           }}
           className={styles["back-to-top"]}
           type="button"
@@ -47,7 +48,6 @@ export default function Footer() {
             unoptimized
             src="/image/icons/arrow upward.webp"
             alt=""
-            aria-hidden="true"
           />
         </button>
       </section>

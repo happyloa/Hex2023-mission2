@@ -56,3 +56,12 @@
 .tag-and-share-wrapper {
   color: var(--black);
 }
+
+.share-button {
+  display: inline-flex;
+  align-items: center;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
