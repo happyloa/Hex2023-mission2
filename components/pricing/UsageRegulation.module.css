@@ -1,9 +1,10 @@
 .content-wrapper {
   display: flex;
+  gap: 24px;
 }
 
 .title-wrapper {
-  width: calc(100% / 3);
+  width: calc((100% - 48px) / 3);
 }
 
 .title-wrapper h2 {
@@ -16,7 +17,8 @@
   display: flex;
   flex-direction: column;
   gap: 40px;
-  width: calc((100% / 3) * 2);
+  flex: 1;
+  min-width: 0;
 }
 
 .regulations-wrapper div {
@@ -33,7 +35,7 @@
 .regulations-wrapper p {
   font-size: var(--m);
   line-height: 38.4px;
-  margin: 0 0 40px;
+  margin: 0 0 39px;
 }
 
 @media (max-width: 768px) {
@@ -44,11 +46,13 @@
 
   .title-wrapper,
   .regulations-wrapper {
+    flex: none;
     width: 100%;
   }
 
   .title-wrapper h2 {
     font-size: var(--xxs);
+    line-height: 24px;
   }
 
   .regulations-wrapper {

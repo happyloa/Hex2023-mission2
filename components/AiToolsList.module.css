@@ -13,6 +13,12 @@
   margin: 0 0 80px;
 }
 
+/* 放不下一行時只在逗號後換行 */
+.phrase {
+  display: inline-block;
+  line-height: inherit;
+}
+
 .wrapper {
   max-width: 1296px;
   margin: 0 auto;

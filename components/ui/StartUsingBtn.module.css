@@ -5,7 +5,11 @@
   gap: 12px;
   font-size: var(--xxs);
   font-weight: var(--bolder);
-  padding: 20px 40px;
+  padding: 19px 39px;
+}
+
+.with-icon {
+  padding-right: 31px;
 }
 
 .icon {

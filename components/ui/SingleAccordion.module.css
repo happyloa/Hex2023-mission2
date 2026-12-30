@@ -2,6 +2,16 @@
   background-color: var(--black);
   border: 1px solid var(--black80);
   border-radius: 16px;
+  transition: border-color 0.3s ease-in-out;
+}
+
+.accordion-item:hover,
+.accordion-item.open {
+  border-color: var(--white);
+}
+
+.accordion-item.open {
+  box-shadow: inset 0 0 0 1px var(--white);
 }
 
 .accordion-button {
@@ -16,13 +26,14 @@
   text-align: left;
   font-size: var(--xxs);
   font-weight: var(--bolder);
-  padding: 20px 40px;
+  padding: 19px 39px;
   background-color: transparent;
   border: 0;
   overflow-anchor: none;
 }
 
 .accordion-button:after {
+  flex-shrink: 0;
   width: 24px;
   height: 24px;
   content: "";
@@ -30,27 +41,28 @@
   transition: all 0.3s ease-in-out;
 }
 
-.accordion-button.open:after {
+.open .accordion-button:after {
   background-image: url("/image/icons/remove.webp");
   transform: rotate(-180deg);
 }
 
-.accordion-button.open {
+.open .accordion-button {
   color: var(--primary);
+  padding-bottom: 16px;
 }
 
 .accordion-body {
   color: var(--white);
-  padding: 20px 40px;
+  padding: 0 39px 19px 83px;
 }
 
 @media (max-width: 576px) {
-  .accordion-button,
-  .accordion-body {
-    padding: 20px;
+  .accordion-button {
+    padding: 19px;
   }
 
   .accordion-body {
+    padding: 0 19px 19px 63px;
     text-align: justify;
   }
 }

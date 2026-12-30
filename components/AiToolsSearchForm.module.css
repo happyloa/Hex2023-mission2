@@ -1,5 +1,5 @@
 .search-input {
-  background: url("/image/icons/search.webp") no-repeat;
+  background: url("/image/icons/search.svg") no-repeat;
   background-size: 24px;
   background-position: 40px 20px;
   background-color: var(--black20);
@@ -8,9 +8,14 @@
   color: var(--black);
   font-size: var(--xxxs);
   width: 100%;
-  padding: 20px 40px 20px 80px;
+  padding: 20px 40px 20px 76px;
   margin: 0 0 24px;
   transition: all 0.3s ease-in-out;
+}
+
+.search-input::placeholder {
+  color: var(--black60);
+  opacity: 1;
 }
 
 .search-input:focus {
@@ -24,6 +29,9 @@
 
 @media (max-width: 576px) {
   .search-input {
+    background-size: 16px;
+    background-position: 40px 24px;
+    padding-left: 68px;
     margin: 0 0 16px;
   }
 }

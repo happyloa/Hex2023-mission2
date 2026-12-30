@@ -6,7 +6,7 @@
   border-top: 1px solid var(--white);
   border-bottom: 1px solid var(--white);
   max-width: 1296px;
-  padding: 80px 0;
+  padding: 79px 0;
   margin: 0 auto;
 }
 
@@ -19,6 +19,7 @@
 .links-wrapper {
   display: flex;
   flex-direction: column;
+  gap: 8px;
 }
 
 .links-wrapper a {
@@ -30,7 +31,7 @@
 /* 連結懸停下底線效果 */
 .link-underlined {
   position: relative;
-  line-height: normal;
+  line-height: inherit;
 }
 
 .link-underlined:before {
@@ -53,6 +54,10 @@
   background-position: 0% 50%;
 }
 
+.site-logo {
+  display: flex;
+}
+
 .footer-nav img {
   max-width: 245px;
 }
@@ -62,7 +67,7 @@
   flex-wrap: wrap;
   font-weight: var(--bold);
   max-width: 1296px;
-  padding: 20px 0;
+  padding: 32px 0;
   margin: 0 auto;
 }
 
@@ -105,8 +110,7 @@
   }
 
   .site-infos {
-    row-gap: 32px;
-    padding: 32px 0;
+    row-gap: 36px;
   }
 
   .site-infos p {
@@ -115,5 +119,10 @@
 
   .site-infos .social-links {
     order: 3;
+    width: 100%;
+  }
+
+  .site-infos .back-to-top {
+    margin-right: 12px;
   }
 }

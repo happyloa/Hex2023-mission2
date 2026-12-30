@@ -1,5 +1,5 @@
-import Image from "next/image";
 import styles from "./AiToolsFilter.module.css";
+import AiToolsFilterMenu from "./AiToolsFilterMenu";
 
 const filterOptions = [
   { label: "全部", value: "全部" },
@@ -11,13 +11,34 @@ const filterOptions = [
   { label: "生產力", value: "#生產力" },
 ];
 
-export default function AiToolsFilter({ activeTag, sortBy, onFilter, onSort }) {
+export default function AiToolsFilter({
+  modelNames,
+  activeModel,
+  activeTag,
+  sortBy,
+  onModelFilter,
+  onFilter,
+  onSort,
+}) {
+  const [allTypes, ...types] = filterOptions;
+  const menuGroups = [
+    {
+      label: "AI 模型",
+      options: ["所有模型", ...modelNames].map((name) => ({ label: name, value: name })),
+      activeValue: activeModel,
+      onSelect: onModelFilter,
+    },
+    {
+      label: "類型",
+      options: [{ ...allTypes, label: "所有類型" }, ...types],
+      activeValue: activeTag,
+      onSelect: onFilter,
+    },
+  ];
+
   return (
     <div className={styles["filter-container"]}>
-      <div className={styles.filter}>
-        篩選
-        <Image src="/image/icons/sliders-horizontal.webp" width={16} height={16} alt="" />
-      </div>
+      <AiToolsFilterMenu groups={menuGroups} />
 
       <nav className={styles.navigation} aria-label="AI 工具分類">
         <ul>

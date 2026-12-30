@@ -1,3 +1,6 @@
+"use client";
+
+import { useRef, useState } from "react";
 import styles from "./Testimonial.module.css";
 import Container from "../layout/Container";
 import TestimonialCard from "../ui/TestimonialCard";
@@ -30,9 +33,23 @@ const testimonials = [
 ];
 
 export default function Testimonial() {
+  const listRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  function getCardOffset(index) {
+    const cards = listRef.current.children;
+    return cards[index].offsetLeft - cards[0].offsetLeft;
+  }
+
   return (
     <Container>
-      <ul className={styles["card-wrapper"]}>
+      <ul
+        ref={listRef}
+        className={styles["card-wrapper"]}
+        onScroll={(event) =>
+          setActiveIndex(Math.round(event.currentTarget.scrollLeft / getCardOffset(1)))
+        }
+      >
         {testimonials.map((testimonial) => (
           <TestimonialCard
             key={testimonial.clientName}
@@ -44,6 +61,19 @@ export default function Testimonial() {
           />
         ))}
       </ul>
+
+      <div className={styles.dots} role="group" aria-label="切換評價">
+        {testimonials.map(({ clientName }, index) => (
+          <button
+            key={clientName}
+            type="button"
+            className={index === activeIndex ? styles.active : ""}
+            aria-label={`顯示${clientName}的評價`}
+            aria-current={index === activeIndex ? "true" : undefined}
+            onClick={() => listRef.current.scrollTo({ left: getCardOffset(index) })}
+          />
+        ))}
+      </div>
     </Container>
   );
 }

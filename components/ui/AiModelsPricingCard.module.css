@@ -14,7 +14,7 @@
 }
 
 .wrapper {
-  padding: 20px 32px;
+  padding: 19px 31px;
 }
 
 .wrapper h3 {
@@ -25,7 +25,7 @@
 }
 
 .wrapper ul {
-  padding: 0 32px;
+  padding: 0 0 0 24px;
 }
 
 .wrapper ul li {
@@ -36,7 +36,7 @@
   border-top: 1px solid var(--black80);
   display: flex;
   justify-content: space-between;
-  padding: 20px 32px;
+  padding: 19px 31px;
 }
 
 .card footer h4 {
@@ -77,14 +77,10 @@
   }
 
   .wrapper {
-    padding: 20px;
-  }
-
-  .wrapper ul {
-    padding: 0 20px;
+    padding: 19px;
   }
 
   .card footer {
-    padding: 20px;
+    padding: 19px;
   }
 }

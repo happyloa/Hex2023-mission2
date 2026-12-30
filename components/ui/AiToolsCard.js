@@ -8,7 +8,7 @@ export default function AiToolsCard({ imgSrc, title, description, modelName, tag
         <Image
           width={416}
           height={312}
-          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 416px"
+          sizes="(max-width: 416px) 416px, (max-width: 768px) 100vw, (max-width: 1024px) 50vw, 416px"
           src={imgSrc}
           alt={`${title} 圖片`}
         />

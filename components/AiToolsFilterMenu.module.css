@@ -1,0 +1,125 @@
+.trigger {
+  background-color: var(--white);
+  border: 1px solid var(--black20);
+  border-radius: 16px;
+  color: var(--black);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--xxxs);
+  text-wrap: nowrap;
+  padding: 19px 31px 19px 39px;
+}
+
+.trigger[aria-expanded="true"] {
+  border-color: var(--black);
+}
+
+.selected {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.active-icon {
+  background-color: var(--black);
+  border-radius: 2px;
+  display: flex;
+  padding: 2px;
+}
+
+.active-icon img {
+  filter: brightness(0) invert(1);
+}
+
+.summary {
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.count {
+  background-color: var(--black);
+  border-radius: 4px;
+  color: var(--white);
+  font-size: 12px;
+  font-weight: var(--bold);
+  text-align: center;
+  width: 24px;
+}
+
+.menu {
+  background-color: var(--white);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgb(0 0 0 / 15%);
+  color: var(--black);
+  padding: 20px 0 16px;
+  position: absolute;
+  top: 68px;
+  left: 0;
+  width: 240px;
+  z-index: 1;
+}
+
+.group + .group::before {
+  border-top: 1px solid var(--black20);
+  content: "";
+  display: block;
+  margin: 11px 32px 24px 40px;
+}
+
+.group p {
+  color: var(--black60);
+  font-size: 12px;
+  font-weight: var(--bold);
+  line-height: 18px;
+  padding: 0 32px 4px 40px;
+}
+
+.group button {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: inherit;
+  padding: 4px 32px 4px 40px;
+  width: 100%;
+}
+
+.group button:hover {
+  background-color: var(--black20);
+}
+
+/* 空間足夠時固定寬度，選取後標籤變長也不會推動分類按鈕 */
+@media (min-width: 1200px) {
+  .container {
+    width: 132px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .selected {
+    display: none;
+  }
+
+  .summary {
+    display: flex;
+  }
+}
+
+@media (max-width: 576px) {
+  .menu {
+    width: 100%;
+  }
+}
+
+@media (max-width: 359px) {
+  .trigger {
+    padding-right: 19px;
+    padding-left: 23px;
+  }
+}

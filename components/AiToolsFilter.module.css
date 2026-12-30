@@ -1,20 +1,10 @@
 .filter-container {
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
   margin: 0 0 40px;
-}
-
-.filter {
-  border: 1px solid var(--black20);
-  border-radius: 16px;
-  color: var(--black);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-wrap: nowrap;
-  padding: 20px 32px;
 }
 
 .navigation {
@@ -53,10 +43,14 @@
 }
 
 .dropdown-filter {
+  appearance: none;
+  background: var(--white) url("/image/icons/chevron-down.svg") no-repeat right 31px center / 16px;
   border: 1px solid var(--black20);
   border-radius: 16px;
+  color: var(--black);
+  cursor: pointer;
   font-size: 16px;
-  padding: 20px 32px;
+  padding: 19px 59px 19px 39px;
 }
 
 @media (max-width: 576px) {
@@ -67,5 +61,13 @@
 
   .navigation {
     order: 3;
+  }
+}
+
+@media (max-width: 359px) {
+  .dropdown-filter {
+    background-position: right 19px center;
+    padding-right: 47px;
+    padding-left: 23px;
   }
 }

@@ -39,8 +39,8 @@
 .track {
   display: flex;
   align-items: center;
-  gap: 60px;
-  padding-right: 60px;
+  gap: 20px;
+  padding-right: 20px;
   width: max-content;
   animation: marquee-scroll 45s linear infinite;
 }
@@ -51,8 +51,6 @@
 
 .track img {
   flex-shrink: 0;
-  width: auto;
-  height: 32px;
 }
 
 @keyframes marquee-scroll {
@@ -84,10 +82,5 @@
 
   .marquee1 {
     margin: 0 0 12px;
-  }
-
-  .track {
-    gap: 32px;
-    padding-right: 32px;
   }
 }

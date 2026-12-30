@@ -9,21 +9,21 @@ const marqueeRows = [
   {
     id: "marquee-a",
     logos: [
-      { src: "/image/partner-logos/enterprise.webp", alt: "合作夥伴 Enterprise" },
       { src: "/image/partner-logos/enterprise1.webp", alt: "合作夥伴 Enterprise 1" },
       { src: "/image/partner-logos/enterprise2.webp", alt: "合作夥伴 Enterprise 2" },
       { src: "/image/partner-logos/enterprise3.webp", alt: "合作夥伴 Enterprise 3" },
       { src: "/image/partner-logos/enterprise4.webp", alt: "合作夥伴 Enterprise 4" },
       { src: "/image/partner-logos/enterprise5.webp", alt: "合作夥伴 Enterprise 5" },
+      { src: "/image/partner-logos/enterprise6.webp", alt: "合作夥伴 Enterprise 6" },
     ],
   },
   {
     id: "marquee-b",
     logos: [
-      { src: "/image/partner-logos/enterprise6.webp", alt: "合作夥伴 Enterprise 6" },
       { src: "/image/partner-logos/enterprise7.webp", alt: "合作夥伴 Enterprise 7" },
       { src: "/image/partner-logos/enterprise8.webp", alt: "合作夥伴 Enterprise 8" },
       { src: "/image/partner-logos/enterprise9.webp", alt: "合作夥伴 Enterprise 9" },
+      { src: "/image/partner-logos/enterprise5.webp", alt: "合作夥伴 Enterprise 5" },
       { src: "/image/partner-logos/enterprise11.webp", alt: "合作夥伴 Enterprise 11" },
       { src: "/image/partner-logos/enterprise12.webp", alt: "合作夥伴 Enterprise 12" },
     ],
@@ -47,8 +47,8 @@ export default function OurClients() {
                 {copies.map((copy) =>
                   logos.map((logo) => (
                     <Image
-                      width={logo.src.endsWith("/enterprise.webp") ? 196 : 320}
-                      height={80}
+                      width={160}
+                      height={40}
                       unoptimized
                       key={`${logo.src}-${copy}`}
                       src={logo.src}

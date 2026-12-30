@@ -62,6 +62,91 @@ test("pricing FAQ can expand and collapse", async ({ page }) => {
   await expect(question).toHaveAttribute("aria-expanded", "false");
 });
 
+test("filter menu combines model and type, and closes on Escape, outside click and blur", async ({
+  page,
+}, testInfo) => {
+  await page.goto("/");
+  const titles = page.locator("#ai-tools h3");
+  const trigger = page.getByRole("button", { name: /^篩選/ });
+  const models = page.getByRole("group", { name: "AI 模型" });
+  const types = page.getByRole("group", { name: "類型" });
+  const tabs = page.getByRole("navigation", { name: "AI 工具分類" });
+
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await trigger.click();
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  await expect(models.getByRole("button")).toHaveText([
+    "所有模型",
+    "卡卡",
+    "杰杰",
+    "琪琪",
+    "昊昊",
+  ]);
+  await models.getByRole("button", { name: "卡卡" }).click();
+  await expect(titles).toHaveText(["Chatbot Builder", "Fraud Detection Platform"]);
+  await types.getByRole("button", { name: "客服" }).click();
+  await expect(titles).toHaveText(["Fraud Detection Platform"]);
+  await expect(tabs.getByRole("button", { name: "客服" })).toHaveAttribute("aria-pressed", "true");
+  await expect(trigger).toHaveAccessibleName("篩選：卡卡、客服");
+  await expect(
+    trigger.getByText(testInfo.project.name === "mobile" ? "2" : "卡卡、客服", { exact: true }),
+  ).toBeVisible();
+  await page.screenshot({ path: testInfo.outputPath("filter-menu.png") });
+
+  await page.keyboard.press("Escape");
+  await expect(models).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+
+  await tabs.getByRole("button", { name: "全部" }).click();
+  await expect(titles).toHaveCount(2);
+  await trigger.click();
+  await expect(types.getByRole("button", { name: "所有類型" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await models.getByRole("button", { name: "所有模型" }).click();
+  await expect(titles).toHaveCount(6);
+  await expect(trigger).toHaveAccessibleName("篩選");
+
+  await page.getByRole("heading", { name: /這些超酷的應用/ }).click();
+  await expect(models).toHaveCount(0);
+
+  await trigger.click();
+  await types.getByRole("button").last().focus();
+  await page.keyboard.press("Tab");
+  await expect(models).toHaveCount(0);
+});
+
+test("testimonials become a carousel with dots on mobile", async ({ page }, testInfo) => {
+  await page.goto("/");
+  const dots = page.getByRole("group", { name: "切換評價" }).getByRole("button");
+  const cards = page.getByRole("listitem").filter({ has: page.getByRole("article") });
+  await expect(cards).toHaveCount(3);
+
+  if (testInfo.project.name !== "mobile") {
+    await expect(dots).toHaveCount(0);
+    return;
+  }
+
+  await expect(dots).toHaveCount(3);
+  await expect(dots.nth(0)).toHaveAttribute("aria-current", "true");
+  await dots.nth(1).focus();
+  await page.keyboard.press("Enter");
+  await expect(cards.nth(1)).toBeInViewport({ ratio: 0.9 });
+  await expect(cards.nth(0)).not.toBeInViewport();
+  await expect(dots.nth(1)).toHaveAttribute("aria-current", "true");
+
+  await cards.nth(1).evaluate((card) => {
+    card.parentElement.scrollLeft = card.parentElement.scrollWidth;
+  });
+  await expect(cards.nth(2)).toBeInViewport({ ratio: 0.9 });
+  await expect(page.getByRole("button", { name: "顯示黃先生的評價" })).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+  await expect(dots.nth(1)).not.toHaveAttribute("aria-current");
+});
+
 test("mobile navigation supports close, Escape, navigation and desktop resize", async ({
   page,
 }, testInfo) => {

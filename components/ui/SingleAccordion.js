@@ -7,9 +7,9 @@ export default function SingleAccordion({ title, content }) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className={styles["accordion-item"]}>
+    <div className={`${styles["accordion-item"]} ${isOpen ? styles.open : ""}`}>
       <button
-        className={`${styles["accordion-button"]} ${isOpen ? styles.open : ""}`}
+        className={styles["accordion-button"]}
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}

@@ -4,7 +4,7 @@ import styles from "./StartUsingBtn.module.css";
 
 export default function StartUsingBtn({ withIcon = false }) {
   return (
-    <Link href="/pricing" className={styles.button}>
+    <Link href="/pricing" className={`${styles.button} ${withIcon ? styles["with-icon"] : ""}`}>
       開始使用
       {withIcon && (
         <Image

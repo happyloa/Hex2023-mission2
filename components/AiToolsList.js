@@ -13,13 +13,16 @@ import { useAiTools } from "@/hooks/useAiTools";
 export default function AiToolsList({ tools = aiToolsData }) {
   const {
     filteredTools,
+    activeModel,
     activeTag,
+    modelNames,
     searchTerm,
     sortBy,
     currentPage,
     pageCount,
     visibleTools,
     handleSearch,
+    handleModelFilter,
     handleFilter,
     handleSort,
     handlePageChange,
@@ -27,13 +30,19 @@ export default function AiToolsList({ tools = aiToolsData }) {
 
   return (
     <section className={styles.container} id="ai-tools">
-      <h2 className={styles.heading}>這些超酷的應用，都來自 AI工具王</h2>
+      <h2 className={styles.heading}>
+        這些超酷的應用，
+        <span className={styles.phrase}>都來自 AI工具王</span>
+      </h2>
 
       <div className={styles.wrapper}>
         <AiToolsSearchForm searchTerm={searchTerm} onSearch={handleSearch} />
         <AiToolsFilter
+          modelNames={modelNames}
+          activeModel={activeModel}
           activeTag={activeTag}
           sortBy={sortBy}
+          onModelFilter={handleModelFilter}
           onFilter={handleFilter}
           onSort={handleSort}
         />

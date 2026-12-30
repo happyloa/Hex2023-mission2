@@ -1,5 +1,5 @@
 .card {
-  background-color: #121212;
+  background-color: #161616;
   border-radius: 16px;
   padding: 40px;
   width: calc(100% / 3);
@@ -9,12 +9,17 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
+  height: 100%;
+}
+
+.rating-wrapper {
+  display: flex;
+  gap: 4px;
 }
 
 .content {
   color: var(--black20);
-  height: 215px;
-  overflow-y: auto;
+  flex: 1 0 215px;
 }
 
 .client-wrapper {
@@ -49,6 +54,6 @@
   }
 
   .content {
-    height: auto;
+    flex: none;
   }
 }
